@@ -167,6 +167,18 @@ section{position:relative}
 .campo input::placeholder,.campo textarea::placeholder{color:rgba(243,238,227,.35)}
 .err{font-style:normal;font-size:.75rem;color:#ff8f89;min-height:0}
 .hero__mini{display:flex;align-items:center;flex-wrap:wrap;gap:.8rem;margin-top:1.3rem;color:rgba(243,238,227,.7)}
+.hero__dir{color:var(--hueso);text-decoration:underline;text-decoration-color:var(--rojo2);text-decoration-thickness:1px;text-underline-offset:.3em}
+.hero__dir:hover,.hero__dir:focus-visible{color:#fff}
+.hero__dir .nw{white-space:nowrap}
+/* Celular y tablet: horario + dirección + «Cómo llegar» suben arriba del formulario para verse en la primera pantalla */
+@media (max-width:1023.98px){
+  /* «Encontramos» (la palabra más larga) medía ~9.3 em y se cortaba en 320–768 px: el tamaño sale del ancho disponible (100vw − 2.5rem de margen) */
+  .h1{font-size:min(calc((100vw - 2.5rem) / 9.5),6.6rem)}
+  .hero__txt{display:flex;flex-direction:column}
+  .hero__txt .hero__sub{margin-bottom:1.1rem}
+  .hero__txt .hero__mini{order:1;margin:0 0 1.6rem}
+  .hero__txt .busca{order:2}
+}
 
 /* muro 3D: solo escritorio */
 .muro3d{display:none}
