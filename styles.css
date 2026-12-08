@@ -457,7 +457,8 @@ section{position:relative}
 .form__ok{font-size:.95rem;color:var(--hueso);min-height:1.2em}
 
 /* ---------- 16. FOOTER ---------- */
-.pie{background:var(--asfalto);padding:4rem 0 1.5rem;overflow:clip}
+/* El espacio inferior (10rem) deja libre el final de la página para que los botones flotantes (≈140 px con su margen) no tapen «Subir» ni el texto del pie */
+.pie{background:var(--asfalto);padding:4rem 0 calc(10rem + env(safe-area-inset-bottom));overflow:clip}
 .pie__mark{font-size:13.5vw;font-weight:900;text-transform:uppercase;line-height:.9;text-align:center;white-space:nowrap;font-variation-settings:"wdth" var(--w,110);color:transparent;-webkit-text-stroke:1.5px var(--hueso);
   background:linear-gradient(90deg,var(--rojo) calc(var(--p,0)*100%),transparent calc(var(--p,0)*100%));-webkit-background-clip:text;background-clip:text;margin-bottom:3rem;padding-bottom:.05em}
 .pie__g{display:grid;gap:2rem;padding-bottom:2.5rem;border-bottom:1px solid var(--linea)}
@@ -467,7 +468,13 @@ section{position:relative}
 .pie__b{display:flex;flex-wrap:wrap;gap:1rem;justify-content:space-between;align-items:center;padding-top:1.5rem;color:rgba(243,238,227,.6)}
 
 /* ---------- 17. FLOTANTES ---------- */
-.wa{position:fixed;right:max(16px,env(safe-area-inset-right));bottom:max(16px,env(safe-area-inset-bottom));z-index:120;display:flex;align-items:center;gap:.7rem;flex-direction:row-reverse}
+/* Botones flotantes: columna fija en la esquina. Facebook arriba, WhatsApp (principal) abajo. */
+.flot{position:fixed;right:max(16px,env(safe-area-inset-right));bottom:max(16px,env(safe-area-inset-bottom));z-index:120;display:flex;flex-direction:column;align-items:flex-end;gap:.75rem}
+/* row-reverse: el primer hijo (el botón) queda pegado a la esquina y la burbuja sale a su izquierda sin empujarlo */
+.wa{display:flex;align-items:center;gap:.7rem;flex-direction:row-reverse}
+.fb__btn{width:52px;height:52px;margin-right:4px;border-radius:50%;background:#1877F2;color:#fff;display:grid;place-items:center;box-shadow:0 10px 30px -8px rgba(24,119,242,.65);transition:transform .3s var(--ease)}
+.fb__btn:hover{transform:scale(1.08)}
+.fb__btn svg{width:30px;height:30px}
 .wa__btn{position:relative;width:60px;height:60px;border-radius:50%;background:#25D366;color:#fff;display:grid;place-items:center;box-shadow:0 10px 30px -8px rgba(37,211,102,.7);transition:transform .3s var(--ease)}
 .wa__btn:hover{transform:scale(1.08)}
 .wa__btn svg{width:32px;height:32px}
@@ -573,7 +580,7 @@ section{position:relative}
   .ficha--d,.ficha--e,.ficha--f{grid-column:span 4}
   .pie__mark{font-size:14vw}
   .pie__g{grid-template-columns:1.2fr 1fr 1fr}
-  .wa{right:24px;bottom:24px}
+  .flot{right:24px;bottom:24px}
   /* cursor personalizado */
   @media (hover:hover){
     .cursor{display:flex;position:fixed;left:0;top:0;z-index:3000;width:28px;height:28px;border:1.5px solid #fff;border-radius:50%;pointer-events:none;mix-blend-mode:difference;align-items:center;justify-content:center;font:500 .62rem var(--mono);color:#fff;letter-spacing:.1em;transition:width .25s var(--ease),height .25s var(--ease),background .25s;opacity:0;will-change:transform}
